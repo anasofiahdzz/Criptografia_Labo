@@ -1,0 +1,172 @@
+\documentclass[10pt]{article}
+
+%Symbols
+\usepackage{amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{verbatim}
+%bibliografia IEEE
+\usepackage{csquotes}
+\usepackage[utf8]{inputenc}
+\usepackage[backend=biber, style=ieee]{biblatex}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathrsfs}
+\usepackage{fix-cm}
+\usepackage{textcomp}
+\usepackage{ragged2e}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{array}
+\usepackage{cancel}
+\usepackage[hidelinks]{hyperref} % Oculta los bordes rojos
+\usepackage{float} % en el preámbulo
+
+%\makeatletter
+%\DeclareRobustCommand{\regmark}{\raisebox{1.13ex}{%
+%  \fontsize{.4\dimexpr\f@size pt}\z@\selectfont\textregistered}%
+%}
+
+%Margins
+\addtolength{\voffset}{-1.5cm}
+\addtolength{\hoffset}{-1.5cm}
+\addtolength{\textwidth}{3cm}
+\addtolength{\textheight}{3cm}
+
+\usepackage{scrextend}
+\changefontsizes[12.5pt]{12.5pt}
+
+
+%Header-Footer
+\usepackage{fancyhdr}
+\setlength{\headheight}{22pt}
+%\setlength{\headheight}{22.54448pt}
+\addtolength{\topmargin}{-30pt}
+%\addtolength{\topmargin}{-10.54448pt}
+%Header Info
+
+\rhead{\textbf{Criptografía y Seguridad}}
+
+\usepackage{titlesec}
+
+\titleformat{\section}
+{\large\bfseries\centering}{}{0pt}{}
+
+%\usepackage[spanish]{babel}
+
+\pagestyle{fancyplain}
+
+%bibliografia
+\addbibresource{Referencias.bib}
+
+\onehalfspacing
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+        % Logo de la universidad
+        \includegraphics[width=10cm]{Logos.png}   \\  
+        \vspace{1cm}
+        {\Huge \textbf{Práctica 01}} \\
+        \vspace{1cm}
+        % Nombre de la universidad
+        {\LARGE \textbf{Universidad Nacional Autónoma de}} \\
+        \vspace{2mm}
+        {\LARGE{\textbf{México}}}\\
+        \vspace{0.5cm}
+        {\Large \textbf{Facultad de Ciencias}}\\
+        \vspace{0.5cm}
+        {\Large \textbf{Criptografía y Seguridad}}\\
+        \vspace{0.5cm}
+        {\Large \textbf{NOMBRE DEL EQUIPO}}\\
+        \vspace{1cm}
+        {\large \textbf{Profesora}} \\
+        {\large Anayanzi Delia Martínez Hernández}\\
+        \vspace{0.3cm}
+        {\large \textbf{Ayudantes de laboratorio}} \\
+        {\large Gerardo Emiliano Figueroa Sandoval}\\
+        {\large Miriam Torres Bucio}\\
+        \vspace{0.5cm} 
+        % Título del trabajo
+
+        %{\Large \textit{(Subtítulo opcional)}}\\
+        %\vspace{3cm
+        %Subtitulo (opcional)    
+        {\large \textbf{Integrantes}} \\
+        {\large Ana Sofía Hernández Zavala - No. Cuenta: 319316717} \\
+        {\large Martínez Osorio Benjamín - No. Cuenta: } \\
+        {\large Ugalde Flores Jimena - No. Cuenta: } \\
+        \vspace{1cm} 
+        {\large Fecha de entrega : 02/09/2026}  
+    \end{center}
+\end{titlepage}
+
+%introduccion
+\section*{Introducción}
+La firma de un archivo o también conocida como \textbf{Magic Bytes}, son los primeros bytes de un archivo (normalmente en los primeros 2 a 16 bytes), que se utilizan para identificarlo. \cite{c1} No es visible al abrir el archivo, pero se puede ver con herramientas especiales y para cambiar los Magic Bytes se requiere un editor hexadecimal.\\
+Su rol en la Criptografía son la \textit{Identificación del Protocolo}, \textit{Prevención de Ataques DoS} (Denegación de Servicio): Intentar descifrar un archivo pesado es una tarea que consume mucha CPU. Un atacante podría enviar gigabytes de basura digital para saturar tu servidor. Al verificar los Magic Bytes, el servidor puede rechazar el archivo en milisegundos si no reconoce la firma, sin gastar recursos intentando descifrarlo; y la \textit{Gestión de Versiones}: Si actualizas tu algoritmo de seguridad, los Magic Bytes pueden indicar si el archivo fue cifrado con la “Versión 1” o la “Versión 2”, garantizando la compatibilidad hacia atrás. \cite{c2} \\
+Los \textbf{Cifrados simétricos} son un método de seguridad que utiliza una sola clave secreta tanto para codificar como para decodificar un mensaje entre el emisor y el receptor, los cifrados que se menciona en la práctica son:
+\begin{enumerate}
+    \item Cifrado César: El famoso emperador romano se comunicaba con sus líderes militares en mensajes cifrados, conocidos hoy como el cifrado César. El cifrado César es un simple método de cifrado simétrico basado en una sustitución, ésto significa que cada letra usada en el mensaje es reemplazada por una nueva letra; la letra de sustitución resulta de un desfase de letras dentro del alfabeto que se determina de antemano. \cite{c3}
+    \item Cifrado Decimado: Consiste en multiplicar la posición de cada letra del alfabeto por un número clave fija llamada factor de decimación.
+    \item Cifrado Afín: es una sustitución monoalfabética que generaliza al Cifrado César. Cada letra del alfabeto (mapeada a un índice $0..25$) se transforma mediante una función lineal módulo 26 dependiente de dos parámetros importantes: $a$ (la pendiente o factor de multiplicación) y $b$ (el desplazamiento). \cite{c4}
+    \item Base64. Como tal no es un sistéma de cifrado, sino un grupo de esquemas de codificación de binario a texto que representa los datos binarios mediante una cadena ASCII, traduciéndolos en una representación $radix-64$. \cite{c5}
+\end{enumerate}
+Las congruencias son fundamentales en el cifrado porque permiten limitar el tamaño de los datos y crear funciones matemáticas, y en éste caso se refiere a resolver un sistema de ecuaciones mediante aritmética modular, $a \equiv b \pmod m$. Al manipular archivos a nivel de bytes, nuestro módulo siempre será $256$.\\
+En la práctica se nos solicita generar un programa cifrador/descifrador para unos archivos (un video, una canción, un documento y una imagen) que han sido atacados por un ransomware. Sin embargo el objetivo general es aprender 
+
+%desarrollo
+\section*{Desarrollo}
+
+
+\subsection*{Preguntas}    
+
+    %pregunta1
+    \subsubsection{¿Cuántos primos relativos hay en $\mathbb{Z}_{256}$?}
+    \textbf{Solución}\\
+    Para eso primero se debe de saber el 256 con qué módulo es congruente.\\
+    Dividiendo 256 entre un número primo, iniciando con 2, se debe de dividir entre el número primo que no genere un resultado con decimales.
+    \begin{align*}
+        256 / 2 &= 128\\
+        128 / 2 &= 64\\
+        64 / 2 &= 32\\
+        32 / 2 &= 16\\
+        16 / 2 &= 8\\
+        8 / 2 &= 4\\
+        4 / 2 &= 2\\
+        2 / 2 &= 1
+    \end{align*}
+    De lo anterior, cualquier número que también contenga al 2 como factor deberá descartarse, es decir que todos los número pares (que estén entre 2 y 256) deberán de descartarse y los números impares es decir los que sean de la forma $x \equiv 1 \pmod 2 $ son los que se usarán. Como la mitad de los números desde 1 a 256 son pares y la otra mitad son impares, entonces la mitad cumple con $x \equiv 0 \pmod 2$ y la otra mitad con $x \equiv 1 \pmod 2$; es decir que la mitad serían los primos relativos: $256/2 = 128$, entonces hay 128 primos relativos.
+    
+    %pregunta2
+    \subsubsection{Sean $f: \mathbb{Z}_n \xrightarrow{} \mathbb{Z}_n$ tal que $f(i) = k*i$ para $i \in A$, con $A$ un alfabeto cualquiera. ¿Qué se debe de cumplir para que $f$ sea una función \textit{biyectiva}?}
+    \textbf{Solución}\\
+    Cada elemento debe tener una correspondencia única para que la función sea biyectiva, para ésto se debe cumplir que $k$ y $n$ sean primos relativos (coprimos); es decir que su máximo común divisor debe ser uno: $\gcd(k, n) = 1$. Así garantiza que la constante $k$ tenga un inverso multiplicativo módulo $n$.
+
+    %pregunta3
+    \subsubsection{¿Cuántos primos relativos hay en $\mathbb{Z} 256$ ?}
+    
+    
+    %pregunta4
+    \subsubsection{¿Cuántos primos relativos hay en $\mathbb{Z} 256$ ?}
+    
+    
+    %pregunta5
+    \subsubsection{¿Cuántos primos relativos hay en $\mathbb{Z} 256$ ?}
+    
+    
+    %pregunta6
+    \subsubsection{¿Cuántos primos relativos hay en $\mathbb{Z} 256$ ?}
+
+
+%conclusiones
+\section{Conclusiones}
+
+
+
+
+%mostrar las bibliografias
+\printbibliography
+\end{document}
