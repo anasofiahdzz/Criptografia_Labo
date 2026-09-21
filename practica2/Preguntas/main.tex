@@ -1,0 +1,149 @@
+\documentclass[10pt]{article}
+
+%Symbols
+\usepackage{amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{verbatim}
+\usepackage[utf8]{inputenc}
+%bibliografia IEEE
+\usepackage{csquotes}
+\usepackage[backend=biber, style=ieee]{biblatex}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{mathrsfs}
+\usepackage{fix-cm}
+\usepackage{textcomp}
+\usepackage{ragged2e}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{array}
+\usepackage{cancel}
+\usepackage[hidelinks]{hyperref} % Oculta los bordes rojos
+\usepackage{float} % en el preámbulo
+
+%\makeatletter
+%\DeclareRobustCommand{\regmark}{\raisebox{1.13ex}{%
+%  \fontsize{.4\dimexpr\f@size pt}\z@\selectfont\textregistered}%
+%}
+
+%Margins
+\addtolength{\voffset}{-1.5cm}
+\addtolength{\hoffset}{-1.5cm}
+\addtolength{\textwidth}{3cm}
+\addtolength{\textheight}{3cm}
+
+\usepackage{scrextend}
+\changefontsizes[12.5pt]{12.5pt}
+
+
+%Header-Footer
+\usepackage{fancyhdr}
+\setlength{\headheight}{22pt}
+%\setlength{\headheight}{22.54448pt}
+\addtolength{\topmargin}{-30pt}
+%\addtolength{\topmargin}{-10.54448pt}
+%Header Info
+
+\rhead{\textbf{Criptografía y Seguridad}}
+
+\usepackage{titlesec}
+
+\titleformat{\section}
+{\large\bfseries\centering}{}{0pt}{}
+
+%\usepackage[spanish]{babel}
+
+\pagestyle{fancyplain}
+
+%bibliografia
+\addbibresource{Referencias.bib}
+
+\onehalfspacing
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+        % Logo de la universidad
+        \includegraphics[width=10cm]{Logos.png}   \\  
+        \vspace{1cm}
+        {\Huge \textbf{Preguntas}} \\
+        \vspace{1cm}
+        % Nombre de la universidad
+        {\LARGE \textbf{Universidad Nacional Autónoma de}} \\
+        \vspace{2mm}
+        {\LARGE{\textbf{México}}}\\
+        \vspace{0.5cm}
+        {\Large \textbf{Facultad de Ciencias}}\\
+        \vspace{0.5cm}
+        {\Large \textbf{Criptografía y Seguridad}}\\
+        \vspace{0.5cm}
+        {\large \textbf{Profesor}} \\
+        {\large Anayanzi Delia Martínez Hernández}\\
+        \vspace{0.3cm}
+        {\large \textbf{Ayudantes de Laboratorio}} \\
+        {\large Gerardo Emiliano Figueroa Sandoval}\\
+        {\large Miriam Torres Bucio}\\
+        \vspace{0.5cm} 
+        % Título del trabajo
+
+        %{\Large \textit{(Subtítulo opcional)}}\\
+        %\vspace{3cm
+        %Subtitulo (opcional)    
+        {\large \textbf{Alumna}} \\
+        {\large Ana Sofía Hernández Zavala - No. Cuenta: 319316717} \\
+        \vspace{1cm} 
+        {\large Fecha de entrega : 23/09/2026}  
+    \end{center}
+\end{titlepage}
+
+%Preguntas
+
+%Pregunta 1 
+\section{Pregunta 1}
+
+%Pregunta 2 
+\section{Pregunta 2}
+
+
+%Pregunta 3 
+\section{Pregunta 3}
+
+
+%Pregunta 4 
+\section{Pregunta 4}
+Explica el mecanismo de los ICMP Redirects y por qué representan un riesgo de detección para el atacante.\\
+\textbf{Solución}\\
+Los mensajes \textit{ICMP Redirect} son notificaciones de control que envía un enrutador para avisarle a un dispositivo que existe una ruta más corta o directa hacia su destino.\cite{c1}\\
+En ésta Práctica 2, al activar el \textit{IP Forwarding}, la máquina del atacante actúa como un enrutador y cuando el atacante recibe un paquete de la víctima y lo reenvía al gateway por la misma interfaz de red local (\texttt{eth1}), su sistema operativo detecta que es un ruteo no eficaz e intenta "ayudar" enviando un mensaje de \textit{ICMP Redirect} a la víctima, pidiéndole que se comunique con el destino, ya que se encuentra en la misma red que él.\\
+Este comportamiento natural de las redes es un riesgo enorme para el atacante porque genera "ruido" e interrupciones en la conexión. Cualquier sistema de detección de intrusos (IDS) o un administrador de red que analice el tráfico notará estos mensajes anómalos y descubrirá inmediatamente que alguien está interceptando y triangulando los paquetes de manera artificial (un \textit{Man-in-the-Middle}). Por esta razón, el laboratorio exigió apagar la variable \texttt{send\_redirects} para hacer el ataque silencioso.
+
+%Pregunta 5 
+\section{Pregunta 5}
+
+
+%Pregunta 6
+\section{Pregunta 6}
+¿Qué defensa concreta (a nivel de switch, host o protocolo) mitigaría cada uno de los dos ataques?\\
+\textbf{Solución}\\
+Para proteger a una red contra estos ataques, se requieren controles físicos y lógicos:
+
+\begin{itemize}
+    \item \textbf{Defensas contra ARP Spoofing:}
+    \begin{itemize}
+        \item \textbf{A nivel de Switch (Hardware):} La solución definitiva es habilitar \textbf{DAI (Dynamic ARP Inspection)}. Esta función del switch revisa cada paquete ARP que viaja por la red y cruza la información con una tabla segura construida por el servidor DHCP. Si detecta que un puerto intenta anunciar una combinación IP-MAC que no le fue asignada originalmente, el switch bloquea el paquete malicioso y puede incluso apagar el puerto del atacante.
+        \item \textbf{A nivel de Host:} Para dispositivos críticos donde no hay switches administrables, se pueden configurar \textbf{entradas ARP estáticas}. Al registrar manualmente que la IP del gateway pertenece exclusivamente a su MAC real, la computadora ignorará cualquier paquete ARP falso enviado por el atacante.
+    \end{itemize}
+    
+    \item \textbf{Defensas contra DNS Spoofing:}
+    \begin{itemize}
+        \item \textbf{A nivel de Protocolo:} La implementación de \textbf{DNSSEC (DNS Security Extensions)}. Esta tecnología obliga a que las respuestas del servidor DNS vengan con una firma criptográfica. Si el atacante inyecta su respuesta falsa antes que la real, la víctima rechazará el paquete porque el atacante no posee la llave privada para firmar la respuesta.
+        \item \textbf{A nivel de Host/Software:} Configurar los navegadores y el sistema para utilizar \textbf{DNS over HTTPS (DoH)} o \textbf{DNS over TLS (DoT)}. Esto cifra las consultas DNS desde que salen de la máquina de la víctima, haciendo imposible que el atacante (incluso si ya está en medio mediante ARP Spoofing) pueda interceptar, leer o modificar las peticiones en texto plano. \cite{c2}
+    \end{itemize}
+\end{itemize}
+
+\printbibliography %imprimir las referencias
+
+\end{document}

@@ -1,0 +1,25 @@
+# Archivos auxiliares principales de LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+
+# Archivos temporales de bibliografía (Biber / BibLaTeX)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.blx.bib
+
+# Archivos de entorno y editores
+.vscode/
+*.swp
+
+# (Opcional) Quita el símbolo de # en la siguiente línea si NO quieres subir los PDF compilados al repositorio:
+*.pdf
